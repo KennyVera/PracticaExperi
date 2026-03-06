@@ -1,0 +1,18 @@
+# Build stage
+FROM maven:3.8.1-openjdk-17 as builder
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Runtime stage
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+COPY --from=builder /build/target/PracticaExpo-0.0.1-SNAPSHOT.jar app.jar
+
+# Exponer puerto
+EXPOSE 8080
+
+# Comando de inicio con profile de producción
+ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
+

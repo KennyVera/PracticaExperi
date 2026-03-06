@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://uteq.edu.ec/tax"
+           xmlns:tns="http://uteq.edu.ec/tax"
+           elementFormDefault="qualified">
+
+    <!-- Solicitud: monto base e identificador de tipo de impuesto -->
+    <xs:element name="TaxCalculationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="montoBase" type="xs:decimal"/>
+                <!-- Tipos: IVA, IR, ICE -->
+                <xs:element name="tipoImpuesto" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Respuesta: monto del impuesto y total final -->
+    <xs:element name="TaxCalculationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="montoImpuesto" type="xs:decimal"/>
+                <xs:element name="montoTotal"    type="xs:decimal"/>
+                <xs:element name="descripcion"   type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
